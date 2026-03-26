@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap');
+
+:root{
+  --color-green-200: hsl(148, 38%, 91%);
+  --color-green-600: hsl(169, 82%, 27%);
+  --color-red: hsl(0, 66%, 54%);
+
+  --color-white: hsl(0, 0%, 100%);
+  --color-grey-500: hsl(186, 15%, 59%);
+  --color-grey-900: hsl(187, 24%, 22%);
+
+  --font-family: 'Karla', sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+}
+*,::after,::before {
+  box-sizing: border-box;
+  margin:0;
+  padding:0;
+  outline: none;
+}
+
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background-color: var(--color-green-200);
+    padding:2rem;
+}
+form{
+  width:80%;
+  font-family:var(--font-family);
+  padding:2rem;
+  background-color: var(--color-white);
+  display:flex;
+  color: var(--color-grey-900);
+  flex-direction: column;
+  gap:1.5rem;
+}
+
+label{
+  font-size:1.2rem;
+  display:block;
+  margin-bottom: 0.5rem;
+}
+input{
+  font-size:1.25rem;
+  border:1px solid var(--color-grey-500);
+  border-radius:5px;
+  padding:0.5rem;
+}
+.first-name,.last-name,.email{
+  display:flex;
+  flex-direction: column;
+}
+.general-enquiry,.support-request{
+  border:1px solid var(--color-grey-500);
+  border-radius:5px;
+  margin-bottom: 1rem;
+  display:flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap:0.5rem;
+  padding:0.5rem;
+}
+textarea{
+  font-size:1rem;
+  width:100%;
+  border:1px solid var(--color-grey-500);
+  border-radius:5px;
+  padding:0.5rem;
+  resize:none;
+}
+.consent>label{
+  display:inline;
+}
+.consent{
+  display:flex;
+  align-items: center;
+  gap:1rem;
+}
+button{
+  font-size:1.25rem;
+  background-color: var(--color-green-600);
+  color: var(--color-white);
+  border:none;
+  border-radius:5px;
+  padding:0.75rem;
+  cursor:pointer;
+}
+button:hover{
+  background-color: var(--color-grey-900);
+}
+.first-name input:focus,
+.last-name input:focus,
+.email input:focus,
+.message textarea:focus {
+  outline: 2px solid var(--color-green-600);
+  border-color: var(--color-green-600);
+  cursor: pointer;
+}
+.general-enquiry:has(input:focus),
+.support-request:has(input:focus) {
+  border-color: var(--color-green-600);
+  background-color: var(--color-green-200);
+  cursor: pointer;
+}
+.validation-message{
+  width:50%;
+  background-color: var(--color-green-600);
+  color: var(--color-white);
+  border-radius: 10px;
+  padding:1rem;
+  margin-bottom: 1rem;
+  display:none;
+}
+h2{
+  font-size:1.5rem;
+  margin-bottom: 0.5rem;
+}
+h2::before{
+  content: url('./assets/images/icon-success-check.svg');
+  color: var(--color-green-200);
+  margin-right: 0.5rem;
+}
+
+@media (min-width:50rem) {
+  .validation-message{
+    width:40%;
+  }
+  form{
+    min-width: 40rem;
+    display:grid;
+    grid-template-areas: 
+    "h1 h1"
+    "first-name last-name"
+    "email email"
+    "query-type query-type"
+    "message message"
+    "consent consent"
+    "button button"
+  }
+  h1{
+    grid-area: h1;
+  }
+  .first-name{
+    grid-area: first-name;
+  }
+  .last-name{
+    grid-area: last-name;
+  }
+  .email{
+    grid-area: email;
+  }
+  .query-type{
+    grid-area: query-type;
+  }
+  .message{
+    grid-area: message;
+  }
+  .consent{
+    grid-area: consent;
+  }
+  button{
+    grid-area: button;
+  }
+}
